@@ -1,0 +1,196 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary-coral: #FF4757;      /* More vibrant and modern than standard red */
+  --primary-hover: #ff6b81;
+  --bg-soft: #F1F2F6;            /* Soft background makes white cards pop */
+  --text-main: #2F3542;          /* Soft black for better readability */
+  --text-sub: #747D8C;           /* Muted gray for secondary info */
+  --white: #ffffff;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.07);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif; /* High-end tech font stack */
+  background-color: var(--bg-soft);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* --- Layout Containers --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--text-main);
+}
+
+/* --- Refined Navbar --- */
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px); /* Modern glassmorphism effect */
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary-coral);
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary-coral);
+}
+
+/* --- Modern Search Bar --- */
+.search-container {
+  max-width: 650px;
+  margin: 0 auto 50px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: var(--white);
+  font-size: 1rem;
+  outline: none;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: var(--primary-coral);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(255, 71, 87, 0.1);
+}
+
+/* --- Grid & Cards --- */
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 24px; /* Deeper rounded corners for friendly UI */
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.card-content {
+  padding: 28px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cuisine-tag {
+  display: inline-block;
+  background: #FFEBEB; /* Light coral tint */
+  color: var(--primary-coral);
+  padding: 5px 14px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-details {
+  display: flex;
+  gap: 15px;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* --- Premium Buttons --- */
+.btn-primary, .nav-button {
+  background: var(--primary-coral);
+  color: white !important;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(255, 71, 87, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .nav-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 71, 87, 0.35);
+}
+
+/* Tracking/Status Badges (Objective 4.1) */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.status-preparing { background: #FFF3E0; color: #E65100; }
+.status-out { background: #E3F2FD; color: #1565C0; }
+.status-delivered { background: #E8F5E9; color: #2E7D32; }
